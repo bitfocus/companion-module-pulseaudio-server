@@ -1,10 +1,10 @@
 import { PulseAudio } from 'pulseaudio-js'
-import { InstanceBase, InstanceStatus, InstanceTypes, LogLevel, SomeCompanionConfigField } from '@companion-module/base'
+import { InstanceBase, InstanceStatus, LogLevel, SomeCompanionConfigField } from '@companion-module/base'
 
 import { ModuleConfig, configFields } from './models/index.js'
-import { variableDefinitions } from './variables.js'
-import generateActions from './actions/index.js'
-import generateFeedbacks from './feedbacks/index.js'
+import { getVariableValues, VariableDefinition, variableDefinitions } from './variables.js'
+import generateActions, { Actions } from './actions/index.js'
+import generateFeedbacks, { type Feedbacks } from './feedbacks/index.js'
 import presets from './presets/index.js'
 import { clientForConfig, getSinks, getSources, getSinkInputs } from './driver.js'
 
@@ -15,7 +15,13 @@ type Logger = {
 	error: (...messages: unknown[]) => void
 }
 
-type ModuleSchema = InstanceTypes & { config: ModuleConfig }
+export type ModuleSchema = {
+	config: ModuleConfig
+	variables: VariableDefinition
+	secrets: undefined
+	actions: Actions
+	feedbacks: Feedbacks
+}
 
 class PulseAudioModuleInstance extends InstanceBase<ModuleSchema> {
 	private client?: PulseAudio
@@ -49,6 +55,7 @@ class PulseAudioModuleInstance extends InstanceBase<ModuleSchema> {
 
 			log.debug('Adding custom variables to companion')
 			this.setVariableDefinitions(variableDefinitions)
+			this.setVariableValues(await getVariableValues(this.client))
 
 			log.debug('Adding custom actions to companion')
 			const actions = generateActions(this.client, sources, sinks, sinkInputs)

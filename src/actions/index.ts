@@ -25,12 +25,72 @@ export const ACTION_ID_SET_VOLUME_SINKS = 'setVolumeSinks'
 export const ACTION_ID_SET_VOLUME_SOURCES = 'setVolumeSources'
 export const ACTION_ID_ADJUST_VOLUME_SOURCES = 'adjustVolumeSources'
 
+export type Actions = {
+	setMuteSources: {
+		options: {
+			muteState: boolean
+			sourceIDs: number[]
+		}
+	}
+	toggleMuteSources: {
+		options: {
+			sourceIDs: number[]
+		}
+	}
+	setMuteSinks: {
+		options: {
+			muteState: boolean
+			sinkIDs: string[]
+		}
+	}
+	toggleMuteSinks: {
+		options: {
+			sinkIDs: string[]
+		}
+	}
+	setMuteSinkInputs: {
+		options: {
+			muteState: boolean
+			sinkInputApplicationNames: string[]
+		}
+	}
+	toggleMuteSinkInputs: {
+		options: {
+			sinkInputApplicationNames: string[]
+		}
+	}
+	volumeAdjustSinkInputs: {
+		options: {
+			adjustmentPercentage: number
+			sinkInputApplicationNames: string[]
+		}
+	}
+	setVolumeSinks: {
+		options: {
+			volumePercentage: number
+			sinkIDs: string[]
+		}
+	}
+	setVolumeSources: {
+		options: {
+			volumePercentage: number
+			sourceIDs: number[]
+		}
+	}
+	adjustVolumeSources: {
+		options: {
+			adjustmentPercentage: number
+			sourceIDs: number[]
+		}
+	}
+}
+
 const generateActions = (
 	client: PulseAudio,
 	sources: PulseAudioSource[],
 	sinks: PulseAudioSink[],
 	sinkInputs: PulseAudioSinkInput[],
-): CompanionActionDefinitions => ({
+): CompanionActionDefinitions<Actions> => ({
 	[ACTION_ID_SET_MUTE_SOURCES]: setMuteSources(client, sources),
 	[ACTION_ID_TOGGLE_MUTE_SOURCES]: toggleMuteSources(client, sources),
 	[ACTION_ID_SET_MUTE_SINKS]: setMuteSinks(client, sinks),

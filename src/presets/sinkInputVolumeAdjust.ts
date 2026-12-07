@@ -2,8 +2,9 @@ import { combineRgb, CompanionPresetDefinition } from '@companion-module/base'
 
 import { ACTION_ID_VOLUME_ADJUST_SINK_INPUTS } from '../actions/index.js'
 import { FEEDBACK_ID_SINK_INPUTS_ACTIVE } from '../feedbacks/index.js'
+import { ModuleSchema } from '../index.js'
 
-const sinkInputVolumeAdjustPreset: CompanionPresetDefinition = {
+const sinkInputVolumeAdjustPreset: CompanionPresetDefinition<ModuleSchema> = {
 	type: 'simple',
 	name: 'Sink Input Volume Adjust',
 	style: {
@@ -31,6 +32,7 @@ const sinkInputVolumeAdjustPreset: CompanionPresetDefinition = {
 			feedbackId: FEEDBACK_ID_SINK_INPUTS_ACTIVE,
 			options: {
 				sinkInputApplicationNames: [],
+				activeState: true,
 			},
 			style: {
 				text: '-',

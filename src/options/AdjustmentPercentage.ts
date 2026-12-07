@@ -1,6 +1,6 @@
 import { CompanionInputFieldNumber } from '@companion-module/base'
 
-const adjustmentPercentageOption: CompanionInputFieldNumber = {
+const adjustmentPercentageOption: CompanionInputFieldNumber<'adjustmentPercentage'> = {
 	id: 'adjustmentPercentage',
 	type: 'number',
 	label: 'Adjustment %',

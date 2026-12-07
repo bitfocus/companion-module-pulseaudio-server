@@ -1,22 +1,34 @@
 import type { PulseAudio } from 'pulseaudio-js'
 
-import type { CompanionActionDefinition } from '@companion-module/base'
+import { CompanionActionDefinition, createModuleLogger } from '@companion-module/base'
 
-import type { PulseAudioSource, SourceParams } from '../models/index.js'
+import type { PulseAudioSource } from '../models/index.js'
 import { generateSourceDropdown } from '../options/index.js'
-import { standardAction, applyToMatches } from './standardAction.js'
+import { ACTION_ID_TOGGLE_MUTE_SOURCES, Actions } from './index.js'
 
-const toggleMuteSources = (client: PulseAudio, sources: PulseAudioSource[]): CompanionActionDefinition =>
-	standardAction<SourceParams>({
+const logger = createModuleLogger('toggleMuteSources')
+
+function toggleMuteSources(
+	client: PulseAudio,
+	sources: PulseAudioSource[],
+): CompanionActionDefinition<Actions[typeof ACTION_ID_TOGGLE_MUTE_SOURCES]> {
+	return {
 		name: 'Toggle Mute State for Sources',
 		options: [generateSourceDropdown(sources)],
-		onEvent: async ({ sourceIDs }) =>
-			applyToMatches(
-				sources,
-				({ name }) => name,
-				sourceIDs,
-				async ({ name, mute }) => client.setSourceMute(!mute, name),
-			),
-	})
+		async callback(event) {
+			await Promise.all(
+				event.options.sourceIDs.map(async (id) => {
+					const info = await client.getSourceInfo(id)
+					const mute = info?.mute
+					if (typeof mute !== 'boolean') {
+						logger.warn(`Unknown return type from PulseAudio GetSourceInfo for ${id}: ${info}`)
+						return
+					}
+					await client.setSourceMute(!mute, id)
+				}),
+			)
+		},
+	}
+}
 
 export default toggleMuteSources

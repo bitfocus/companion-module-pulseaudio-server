@@ -2,8 +2,9 @@ import { combineRgb, CompanionPresetDefinition } from '@companion-module/base'
 
 import { ACTION_ID_TOGGLE_MUTE_SINK_INPUTS } from '../actions/index.js'
 import { FEEDBACK_ID_SINK_INPUTS_MUTED, FEEDBACK_ID_SINK_INPUTS_ACTIVE } from '../feedbacks/index.js'
+import { ModuleSchema } from '../index.js'
 
-const sinkInputMutePreset: CompanionPresetDefinition = {
+const sinkInputMutePreset: CompanionPresetDefinition<ModuleSchema> = {
 	type: 'simple',
 	name: 'Sink Input Mute',
 	style: {

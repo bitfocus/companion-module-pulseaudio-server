@@ -2,8 +2,9 @@ import { combineRgb, CompanionPresetDefinition } from '@companion-module/base'
 
 import { ACTION_ID_TOGGLE_MUTE_SINKS } from '../actions/index.js'
 import { FEEDBACK_ID_SINKS_MUTED } from '../feedbacks/index.js'
+import { ModuleSchema } from '../index.js'
 
-const sinkMutePreset: CompanionPresetDefinition = {
+const sinkMutePreset: CompanionPresetDefinition<ModuleSchema> = {
 	type: 'simple',
 	name: 'Sink Mute',
 	style: {
@@ -17,7 +18,7 @@ const sinkMutePreset: CompanionPresetDefinition = {
 			down: [
 				{
 					actionId: ACTION_ID_TOGGLE_MUTE_SINKS,
-					options: {},
+					options: { sinkIDs: [] },
 				},
 			],
 			up: [],
@@ -26,7 +27,12 @@ const sinkMutePreset: CompanionPresetDefinition = {
 	feedbacks: [
 		{
 			feedbackId: FEEDBACK_ID_SINKS_MUTED,
-			options: {},
+			options: { sinkIDs: [] },
+			style: {
+				bgcolor: combineRgb(255, 0, 0),
+				color: combineRgb(255, 255, 255),
+				text: 'Output Muted',
+			},
 		},
 	],
 }

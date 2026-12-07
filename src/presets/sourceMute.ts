@@ -2,8 +2,9 @@ import { combineRgb, CompanionPresetDefinition } from '@companion-module/base'
 
 import { ACTION_ID_TOGGLE_MUTE_SOURCES } from '../actions/index.js'
 import { FEEDBACK_ID_SOURCES_MUTED } from '../feedbacks/index.js'
+import { ModuleSchema } from '../index.js'
 
-const sourceMutePreset: CompanionPresetDefinition = {
+const sourceMutePreset: CompanionPresetDefinition<ModuleSchema> = {
 	type: 'simple',
 	name: 'Source Mute',
 	style: {
@@ -17,7 +18,9 @@ const sourceMutePreset: CompanionPresetDefinition = {
 			down: [
 				{
 					actionId: ACTION_ID_TOGGLE_MUTE_SOURCES,
-					options: {},
+					options: {
+						sourceIDs: [],
+					},
 				},
 			],
 			up: [],
@@ -26,7 +29,12 @@ const sourceMutePreset: CompanionPresetDefinition = {
 	feedbacks: [
 		{
 			feedbackId: FEEDBACK_ID_SOURCES_MUTED,
-			options: {},
+			options: { sourceIDs: [] },
+			style: {
+				bgcolor: combineRgb(255, 0, 0),
+				color: combineRgb(255, 255, 255),
+				text: 'Input Muted',
+			},
 		},
 	],
 }

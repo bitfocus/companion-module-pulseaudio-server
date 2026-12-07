@@ -1,6 +1,6 @@
 import { CompanionInputFieldNumber } from '@companion-module/base'
 
-const volumePercentageOption: CompanionInputFieldNumber = {
+const volumePercentageOption: CompanionInputFieldNumber<'volumePercentage'> = {
 	id: 'volumePercentage',
 	type: 'number',
 	label: 'Volume %',

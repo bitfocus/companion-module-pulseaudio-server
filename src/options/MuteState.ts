@@ -1,6 +1,6 @@
 import { CompanionInputFieldCheckbox } from '@companion-module/base'
 
-const muteStateOption: CompanionInputFieldCheckbox = {
+const muteStateOption: CompanionInputFieldCheckbox<'muteState'> = {
 	id: 'muteState',
 	type: 'checkbox',
 	label: 'Set Muted',
