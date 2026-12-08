@@ -4,18 +4,18 @@ import type { CompanionVariableDefinitions, JsonArray, JsonObject } from '@compa
 import type { PulseAudioSink, PulseAudioSinkInput, PulseAudioSource } from './models/index.js'
 
 export type VariableDefinition = {
-	SERVER: JsonObject
-	DEFAULT_SINK: JsonObject
-	DEFAULT_SOURCE: JsonObject
+	server: JsonObject
+	default_sink: JsonObject
+	default_source: JsonObject
 	sources: JsonArray
 	sinks: JsonArray
 	sinkInputs: JsonArray
 }
 
 export const variableDefinitions: CompanionVariableDefinitions<VariableDefinition> = {
-	SERVER: { name: 'Server Info' },
-	DEFAULT_SINK: { name: 'Default Sink' },
-	DEFAULT_SOURCE: { name: 'Default Source' },
+	server: { name: 'Server Info' },
+	default_sink: { name: 'Default Sink' },
+	default_source: { name: 'Default Source' },
 	sources: { name: 'Source List' },
 	sinks: { name: 'Sink List' },
 	sinkInputs: { name: 'Sink Input List' },
@@ -43,9 +43,9 @@ export async function getVariableValues(
 		}),
 	)
 	return {
-		SERVER: serverInfo as any as JsonObject,
-		DEFAULT_SINK: defaultSink,
-		DEFAULT_SOURCE: defaultSource,
+		server: serverInfo as any as JsonObject,
+		default_sink: defaultSink,
+		default_source: defaultSource,
 		sources: sources,
 		sinks: sinks,
 		sinkInputs: sinkInputs as JsonArray,
