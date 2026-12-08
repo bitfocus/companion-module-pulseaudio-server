@@ -13,6 +13,7 @@ import setVolumeSources from './setVolumeSources.js'
 import adjustVolumeSources from './adjustVolumeSources.js'
 
 import type { PulseAudioSink, PulseAudioSource, PulseAudioSinkInput } from '../models/index.js'
+import setVolumeSinkInputs from './setVolumeSinkInputs.js'
 
 export const ACTION_ID_SET_MUTE_SOURCES = 'setMuteSources'
 export const ACTION_ID_TOGGLE_MUTE_SOURCES = 'toggleMuteSources'
@@ -20,6 +21,7 @@ export const ACTION_ID_SET_MUTE_SINKS = 'setMuteSinks'
 export const ACTION_ID_TOGGLE_MUTE_SINKS = 'toggleMuteSinks'
 export const ACTION_ID_SET_MUTE_SINK_INPUTS = 'setMuteSinkInputs'
 export const ACTION_ID_TOGGLE_MUTE_SINK_INPUTS = 'toggleMuteSinkInputs'
+export const ACTION_ID_SET_VOLUME_SINK_INPUTS = 'setVolumeSinkInputs'
 export const ACTION_ID_VOLUME_ADJUST_SINK_INPUTS = 'volumeAdjustSinkInputs'
 export const ACTION_ID_SET_VOLUME_SINKS = 'setVolumeSinks'
 export const ACTION_ID_SET_VOLUME_SOURCES = 'setVolumeSources'
@@ -40,35 +42,41 @@ export type Actions = {
 	setMuteSinks: {
 		options: {
 			muteState: boolean
-			sinkIDs: string[]
+			sinkIDs: number[]
 		}
 	}
 	toggleMuteSinks: {
 		options: {
-			sinkIDs: string[]
+			sinkIDs: number[]
 		}
 	}
 	setMuteSinkInputs: {
 		options: {
 			muteState: boolean
-			sinkInputApplicationNames: string[]
+			sinkInputs: number[]
+		}
+	}
+	setVolumeSinkInputs: {
+		options: {
+			volumePercentage: number
+			sinkInputs: number[]
 		}
 	}
 	toggleMuteSinkInputs: {
 		options: {
-			sinkInputApplicationNames: string[]
+			sinkInputs: number[]
 		}
 	}
 	volumeAdjustSinkInputs: {
 		options: {
 			adjustmentPercentage: number
-			sinkInputApplicationNames: string[]
+			sinkInputs: number[]
 		}
 	}
 	setVolumeSinks: {
 		options: {
 			volumePercentage: number
-			sinkIDs: string[]
+			sinkIDs: number[]
 		}
 	}
 	setVolumeSources: {
@@ -97,6 +105,7 @@ const generateActions = (
 	[ACTION_ID_TOGGLE_MUTE_SINKS]: toggleMuteSinks(client, sinks),
 	[ACTION_ID_SET_MUTE_SINK_INPUTS]: setMuteSinkInputs(client, sinkInputs),
 	[ACTION_ID_TOGGLE_MUTE_SINK_INPUTS]: toggleMuteSinkInputs(client, sinkInputs),
+	[ACTION_ID_SET_VOLUME_SINK_INPUTS]: setVolumeSinkInputs(client, sinkInputs),
 	[ACTION_ID_VOLUME_ADJUST_SINK_INPUTS]: volumeAdjustSinkInputs(client, sinkInputs),
 	[ACTION_ID_SET_VOLUME_SINKS]: setVolumeSinks(client, sinks),
 	[ACTION_ID_SET_VOLUME_SOURCES]: setVolumeSources(client, sources),

@@ -55,7 +55,7 @@ class PulseAudioModuleInstance extends InstanceBase<ModuleSchema> {
 
 			log.debug('Adding custom variables to companion')
 			this.setVariableDefinitions(variableDefinitions)
-			this.setVariableValues(await getVariableValues(this.client))
+			this.setVariableValues(await getVariableValues(this.client, sources, sinks, sinkInputs))
 
 			log.debug('Adding custom actions to companion')
 			const actions = generateActions(this.client, sources, sinks, sinkInputs)

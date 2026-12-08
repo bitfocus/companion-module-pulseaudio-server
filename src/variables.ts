@@ -1,7 +1,7 @@
 import { PulseAudio, volumeToPercent } from 'pulseaudio-js'
 import type { CompanionVariableDefinitions, JsonArray } from '@companion-module/base'
 
-import type { PulseAudioSink, PulseAudioSource } from './models/index.js'
+import type { PulseAudioSink, PulseAudioSinkInput, PulseAudioSource } from './models/index.js'
 
 export type VariableDefinition = {
 	SERVER_NAME: string
@@ -18,6 +18,7 @@ export type VariableDefinition = {
 	DEFAULT_SOURCE_MUTE: boolean
 	sources: JsonArray
 	sinks: JsonArray
+	sinkInputs: JsonArray
 }
 
 export const variableDefinitions: CompanionVariableDefinitions<VariableDefinition> = {
@@ -35,15 +36,19 @@ export const variableDefinitions: CompanionVariableDefinitions<VariableDefinitio
 	DEFAULT_SOURCE_MUTE: { name: 'Default Source Muted' },
 	sources: { name: 'Source List' },
 	sinks: { name: 'Sink List' },
+	sinkInputs: { name: 'Sink Input List' },
 }
 
-export const getVariableValues = async (paClient: PulseAudio): Promise<VariableDefinition> => {
-	const [serverInfo, defaultSource, defaultSink, sources, sinks] = await Promise.all([
+export async function getVariableValues(
+	paClient: PulseAudio,
+	sources: PulseAudioSource[],
+	sinks: PulseAudioSink[],
+	sinkInputs: PulseAudioSinkInput[],
+): Promise<VariableDefinition> {
+	const [serverInfo, defaultSource, defaultSink] = await Promise.all([
 		paClient.getServerInfo(),
 		paClient.getSourceInfo() as Promise<PulseAudioSource>,
 		paClient.getSinkInfo() as Promise<PulseAudioSink>,
-		paClient.getAllSources() as Promise<JsonArray>,
-		paClient.getAllSinks() as Promise<JsonArray>,
 	])
 	return {
 		SERVER_NAME: serverInfo.name,
@@ -60,5 +65,6 @@ export const getVariableValues = async (paClient: PulseAudio): Promise<VariableD
 		DEFAULT_SINK_MUTE: defaultSink.mute,
 		sources: sources,
 		sinks: sinks,
+		sinkInputs: sinkInputs as JsonArray,
 	}
 }

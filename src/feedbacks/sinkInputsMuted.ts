@@ -17,10 +17,11 @@ export function sinkInputsMuted(
 			text: 'App Muted',
 		},
 		options: [generateSinkInputDropdown(sinkInputs), muteStateOption],
-		callback: ({ options }) =>
-			sinkInputs
-				.filter(({ properties: { application } }) => options.sinkInputApplicationNames.includes(application.name))
-				.every(({ muted }) => muted === options.muteState),
+		callback(event) {
+			return sinkInputs
+				.filter(({ index }) => event.options.sinkInputs.includes(index))
+				.every(({ muted }) => muted === event.options.muteState)
+		},
 	}
 }
 

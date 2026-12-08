@@ -12,11 +12,9 @@ export function sinkInputsActive(
 		type: 'boolean',
 		defaultStyle: {},
 		options: [generateSinkInputDropdown(sinkInputs), activeStateOption],
-		callback: ({ options }) => {
-			const matches = sinkInputs.filter(({ properties: { application } }) =>
-				options.sinkInputApplicationNames.includes(application.name),
-			).length
-			return options.activeState ? matches > 0 : matches <= 0
+		callback(event) {
+			const matches = sinkInputs.filter(({ index }) => event.options.sinkInputs.includes(index)).length
+			return event.options.activeState ? matches > 0 : matches <= 0
 		},
 	}
 }

@@ -19,7 +19,7 @@ const sinkInputVolumeAdjustPreset: CompanionPresetDefinition<ModuleSchema> = {
 				{
 					actionId: ACTION_ID_VOLUME_ADJUST_SINK_INPUTS,
 					options: {
-						sinkInputApplicationNames: [],
+						sinkInputs: [],
 						adjustmentPercentage: -10,
 					},
 				},
@@ -31,7 +31,7 @@ const sinkInputVolumeAdjustPreset: CompanionPresetDefinition<ModuleSchema> = {
 		{
 			feedbackId: FEEDBACK_ID_SINK_INPUTS_ACTIVE,
 			options: {
-				sinkInputApplicationNames: [],
+				sinkInputs: [],
 				activeState: true,
 			},
 			style: {

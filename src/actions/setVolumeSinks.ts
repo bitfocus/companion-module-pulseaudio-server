@@ -17,15 +17,7 @@ export function setVolumeSinks(
 		async callback(event) {
 			const resolvedVolume = event.options.volumePercentage
 			await Promise.all(
-				sinks
-					.filter(({ name }) => event.options.sinkIDs.includes(name))
-					.map(
-						async ({ volume, name }) =>
-							await client.setSinkVolume(
-								volume.current.map(() => percentToVolume(resolvedVolume)),
-								name,
-							),
-					),
+				event.options.sinkIDs.map(async (value) => await client.setSinkVolume(percentToVolume(resolvedVolume), value)),
 			)
 		},
 	}

@@ -14,8 +14,8 @@ export const FEEDBACK_ID_SINK_INPUTS_ACTIVE = 'sinkInputsActive'
 export type Feedbacks = {
 	sinksMuted: { type: 'boolean'; options: { sinkIDs: string[] } }
 	sourcesMuted: { type: 'boolean'; options: { sourceIDs: number[] } }
-	sinkInputsMuted: { type: 'boolean'; options: { sinkInputApplicationNames: string[]; muteState: boolean } }
-	sinkInputsActive: { type: 'boolean'; options: { sinkInputApplicationNames: string[]; activeState: boolean } }
+	sinkInputsMuted: { type: 'boolean'; options: { sinkInputs: number[]; muteState: boolean } }
+	sinkInputsActive: { type: 'boolean'; options: { sinkInputs: number[]; activeState: boolean } }
 }
 
 const generateFeedbacks = (

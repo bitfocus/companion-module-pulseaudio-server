@@ -17,15 +17,9 @@ export function setVolumeSources(
 		async callback(event) {
 			const resolvedVolume = event.options.volumePercentage
 			await Promise.all(
-				sources
-					.filter(({ index }) => event.options.sourceIDs.includes(index))
-					.map(
-						async ({ volume, index }) =>
-							await client.setSourceVolume(
-								volume.current.map(() => percentToVolume(resolvedVolume)),
-								index,
-							),
-					),
+				event.options.sourceIDs.map(
+					async (index) => await client.setSourceVolume(percentToVolume(resolvedVolume), index),
+				),
 			)
 		},
 	}

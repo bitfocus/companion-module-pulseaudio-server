@@ -23,35 +23,39 @@ export const clientForConfig = ({ cookie, sockPath }: ModuleConfig): PulseAudio 
 
 export const getSources = async (client: PulseAudio): Promise<PulseAudioSource[]> => {
 	const sources = await client.getAllSources()
-	const simplifiedSources: PulseAudioSource[] = sources.map((record) => ({
-		name: record.name as string,
-		index: record.index as number,
-		description: record.description as string,
-		mute: record.mute as boolean,
-		volume: record.volume as { current: number[]; base: number; steps: number },
-	}))
+	const simplifiedSources: PulseAudioSource[] = sources.map((value) => {
+		value.latency = Object.fromEntries(
+			Object.entries(value.latency ?? {}).map(([k, v]) => {
+				return [k, String(v)]
+			}),
+		)
+		return value
+	}) as PulseAudioSource[]
 	return simplifiedSources
 }
 
 export const getSinks = async (client: PulseAudio): Promise<PulseAudioSink[]> => {
 	const sinks = await client.getAllSinks()
-	const simplifiedSinks: PulseAudioSink[] = sinks.map((record) => ({
-		name: record.name as string,
-		index: record.index as number,
-		description: record.description as string,
-		mute: record.mute as boolean,
-		volume: record.volume as { current: number[]; base: number; steps: number },
-	}))
+	const simplifiedSinks: PulseAudioSink[] = sinks.map((value) => {
+		value.latency = Object.fromEntries(
+			Object.entries(value.latency ?? {}).map(([k, v]) => {
+				return [k, String(v)]
+			}),
+		)
+		return value
+	}) as PulseAudioSink[]
 	return simplifiedSinks
 }
 
 export const getSinkInputs = async (client: PulseAudio): Promise<PulseAudioSinkInput[]> => {
 	const list = await client.getSinkInputList()
-	const sinkInputs = list.map(
-		(sinkInput) =>
-			({
-				...sinkInput,
-			}) as PulseAudioSinkInput,
-	)
+	const sinkInputs = list.map((value) => {
+		value.latency = Object.fromEntries(
+			Object.entries(value.latency ?? {}).map(([k, v]) => {
+				return [k, String(v)]
+			}),
+		)
+		return value
+	}) as PulseAudioSinkInput[]
 	return sinkInputs
 }

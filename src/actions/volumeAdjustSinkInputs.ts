@@ -18,9 +18,7 @@ export function volumeAdjustSinkInputs(
 		async callback(event) {
 			await Promise.all(
 				sinkInputs
-					.filter(({ properties: { application } }) =>
-						event.options.sinkInputApplicationNames.includes(application.name),
-					)
+					.filter(({ index }) => event.options.sinkInputs.includes(index))
 					.map(
 						async ({ volume, index }) =>
 							await client.setSinkInputVolume(index, volume.map(adjustedVolume(event.options.adjustmentPercentage))),

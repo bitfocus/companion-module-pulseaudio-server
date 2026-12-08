@@ -19,7 +19,7 @@ const sinkInputMutePreset: CompanionPresetDefinition<ModuleSchema> = {
 				{
 					actionId: ACTION_ID_TOGGLE_MUTE_SINK_INPUTS,
 					options: {
-						sinkInputApplicationNames: [],
+						sinkInputs: [],
 					},
 				},
 			],
@@ -31,7 +31,7 @@ const sinkInputMutePreset: CompanionPresetDefinition<ModuleSchema> = {
 		{
 			feedbackId: FEEDBACK_ID_SINK_INPUTS_ACTIVE,
 			options: {
-				sinkInputApplicationNames: [],
+				sinkInputs: [],
 				activeState: true,
 			},
 			style: {
@@ -43,7 +43,7 @@ const sinkInputMutePreset: CompanionPresetDefinition<ModuleSchema> = {
 		{
 			feedbackId: FEEDBACK_ID_SINK_INPUTS_MUTED,
 			options: {
-				sinkInputApplicationNames: [],
+				sinkInputs: [],
 				muteState: true,
 			},
 			style: {
@@ -57,7 +57,7 @@ const sinkInputMutePreset: CompanionPresetDefinition<ModuleSchema> = {
 		{
 			feedbackId: FEEDBACK_ID_SINK_INPUTS_ACTIVE,
 			options: {
-				sinkInputApplicationNames: [],
+				sinkInputs: [],
 				activeState: false,
 			},
 			style: {

@@ -16,11 +16,7 @@ export function setMuteSinkInputs(
 		options: [muteStateOption, generateSinkInputDropdown(sinkInputs)],
 		async callback(event) {
 			await Promise.all(
-				sinkInputs
-					.filter(({ properties: { application } }) =>
-						event.options.sinkInputApplicationNames.includes(application.name),
-					)
-					.map(async ({ index }) => await client.setSinkInputMute(index, event.options.muteState)),
+				event.options.sinkInputs.map(async (index) => await client.setSinkInputMute(index, event.options.muteState)),
 			)
 		},
 	}

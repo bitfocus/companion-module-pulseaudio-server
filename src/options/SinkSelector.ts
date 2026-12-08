@@ -1,9 +1,9 @@
 import type { CompanionInputFieldMultiDropdown, DropdownChoice } from '@companion-module/base'
 import type { PulseAudioSink } from '../models/index.js'
 
-export const generateSinkChoices = (availableSources: PulseAudioSink[]): DropdownChoice<string>[] =>
-	availableSources.map(({ name, description }) => ({
-		id: name,
+export const generateSinkChoices = (availableSources: PulseAudioSink[]): DropdownChoice<number>[] =>
+	availableSources.map(({ index, description }) => ({
+		id: index,
 		label: description,
 	}))
 
