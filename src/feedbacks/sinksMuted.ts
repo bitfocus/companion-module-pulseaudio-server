@@ -1,25 +1,22 @@
-import {
-    combineRgb,
-    CompanionFeedbackDefinition,
-} from '@companion-module/base';
+import { combineRgb } from '@companion-module/base'
+import type { CompanionFeedbackDefinition } from '@companion-module/base'
 
-import { SinkParams, type PulseAudioSink } from '../models';
-import { generateSinkDropdown } from '../options';
-import standardFeedback from './standardFeedback';
+import { generateSinkDropdown } from '../options/index.js'
+import type { PulseAudioSink } from '../models/index.js'
+import type { Feedbacks } from './index.js'
 
-const sinksMuted = (
-    sinks: PulseAudioSink[],
-): CompanionFeedbackDefinition => standardFeedback<SinkParams>({
-    name: 'Sinks Muted',
-    defaultStyle: {
-        bgcolor: combineRgb(255, 0, 0),
-        color: combineRgb(255, 255, 255),
-        text: 'Output Muted',
-    },
-    options: [generateSinkDropdown(sinks)],
-    onEvent: ({ sinkIDs }) => sinks
-        .filter(({ name }) => sinkIDs.includes(name))
-        .every(({ mute }) => mute),
-});
+export function sinksMuted(sinks: PulseAudioSink[]): CompanionFeedbackDefinition<Feedbacks['sinksMuted']> {
+	return {
+		name: 'Sinks Muted',
+		type: 'boolean',
+		defaultStyle: {
+			bgcolor: combineRgb(255, 0, 0),
+			color: combineRgb(255, 255, 255),
+			text: 'Output Muted',
+		},
+		options: [generateSinkDropdown(sinks)],
+		callback: ({ options }) => sinks.filter(({ name }) => options.sinkIDs.includes(name)).every(({ mute }) => mute),
+	}
+}
 
-export default sinksMuted;
+export default sinksMuted

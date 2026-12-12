@@ -1,22 +1,21 @@
-import type { PulseAudioSinkInput } from '../models';
+import type { CompanionInputFieldMultiDropdown, DropdownChoice } from '@companion-module/base'
+import type { PulseAudioSinkInput } from '../models/index.js'
 
-export const generateSinkInputChoices = (
-    sinkInputs: PulseAudioSinkInput[],
-) => sinkInputs.map(({ properties: { media, application } }) => ({
-    id: application.name,
-    label: `${media.name} (${application.name})`,
-}));
+export const generateSinkInputChoices = (sinkInputs: PulseAudioSinkInput[]): DropdownChoice<number>[] =>
+	sinkInputs.map(({ index, properties: { media, application } }) => ({
+		id: index,
+		label: `${media.name} (${application.name})`,
+	}))
 
-export const generateSinkInputDropdown = (
-    sinkInputs: PulseAudioSinkInput[],
-    id = 'sinkInputApplicationNames',
-    label = 'Sink Inputs',
-    minimumSelection = 1,
-) => ({
-    id,
-    type: 'multidropdown' as const,
-    label,
-    default: [],
-    minSelection: minimumSelection,
-    choices: generateSinkInputChoices(sinkInputs),
-});
+export function generateSinkInputDropdown(
+	sinkInputs: PulseAudioSinkInput[],
+): CompanionInputFieldMultiDropdown<'sinkInputs'> {
+	return {
+		id: 'sinkInputs',
+		type: 'multidropdown',
+		label: 'Sink Inputs',
+		default: [],
+		minSelection: 1,
+		choices: generateSinkInputChoices(sinkInputs),
+	}
+}
