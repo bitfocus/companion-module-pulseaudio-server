@@ -38,6 +38,7 @@ export type Actions = {
 		options: {
 			sourceIDs: number[]
 		}
+		result: (boolean | null)[]
 	}
 	setMuteSinks: {
 		options: {
@@ -49,6 +50,7 @@ export type Actions = {
 		options: {
 			sinkIDs: number[]
 		}
+		result: (boolean | null)[]
 	}
 	setMuteSinkInputs: {
 		options: {
@@ -66,12 +68,14 @@ export type Actions = {
 		options: {
 			sinkInputs: number[]
 		}
+		result: boolean[]
 	}
 	volumeAdjustSinkInputs: {
 		options: {
 			adjustmentPercentage: number
 			sinkInputs: number[]
 		}
+		result: number[][]
 	}
 	setVolumeSinks: {
 		options: {
@@ -90,6 +94,7 @@ export type Actions = {
 			adjustmentPercentage: number
 			sourceIDs: number[]
 		}
+		result: number[][]
 	}
 }
 

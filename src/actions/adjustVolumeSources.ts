@@ -15,15 +15,17 @@ export function adjustVolumeSources(
 	return {
 		name: 'Adjust Volume for Sources',
 		options: [adjustmentPercentageOption, generateSourceDropdown(sources)],
+		hasResult: true,
 		async callback(event) {
 			const resolvedAdjustment = event.options.adjustmentPercentage
-			await Promise.all(
+			return await Promise.all(
 				sources
 					.filter(({ index }) => event.options.sourceIDs.includes(index))
-					.map(
-						async ({ volume, index }) =>
-							await client.setSourceVolume(volume.current.map(adjustedVolume(resolvedAdjustment)), index),
-					),
+					.map(async ({ volume, index }) => {
+						const newVolume = volume.current.map(adjustedVolume(resolvedAdjustment))
+						await client.setSourceVolume(newVolume, index)
+						return newVolume
+					}),
 			)
 		},
 	}

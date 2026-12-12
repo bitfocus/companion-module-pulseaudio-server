@@ -15,16 +15,18 @@ function toggleMuteSources(
 	return {
 		name: 'Toggle Mute State for Sources',
 		options: [generateSourceDropdown(sources)],
+		hasResult: true,
 		async callback(event) {
-			await Promise.all(
+			return await Promise.all(
 				event.options.sourceIDs.map(async (id) => {
 					const info = await client.getSourceInfo(id)
 					const mute = info?.mute
 					if (typeof mute !== 'boolean') {
 						logger.warn(`Unknown return type from PulseAudio GetSourceInfo for ${id}: ${info}`)
-						return
+						return null
 					}
 					await client.setSourceMute(!mute, id)
+					return !mute
 				}),
 			)
 		},

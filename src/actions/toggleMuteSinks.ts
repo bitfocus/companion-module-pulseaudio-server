@@ -15,16 +15,18 @@ export function toggleMuteSinks(
 	return {
 		name: 'Toggle Mute State for Sinks',
 		options: [generateSinkDropdown(sinks)],
+		hasResult: true,
 		async callback(event) {
-			await Promise.all(
+			return await Promise.all(
 				event.options.sinkIDs.map(async (id) => {
 					const info = await client.getSinkInfo(id)
 					const mute = info?.mute
 					if (typeof mute !== 'boolean') {
 						logger.warn(`Unknown return type from PulseAudio GetSinkInfo for ${id}: ${info}`)
-						return
+						return null
 					}
 					await client.setSinkMute(!mute, id)
+					return !mute
 				}),
 			)
 		},

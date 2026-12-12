@@ -15,14 +15,16 @@ export function volumeAdjustSinkInputs(
 	return {
 		name: 'Adjust Volume for Sink Inputs',
 		options: [adjustmentPercentageOption, generateSinkInputDropdown(sinkInputs)],
+		hasResult: true,
 		async callback(event) {
-			await Promise.all(
+			return await Promise.all(
 				sinkInputs
 					.filter(({ index }) => event.options.sinkInputs.includes(index))
-					.map(
-						async ({ volume, index }) =>
-							await client.setSinkInputVolume(index, volume.map(adjustedVolume(event.options.adjustmentPercentage))),
-					),
+					.map(async ({ volume, index }) => {
+						const newVolume = volume.map(adjustedVolume(event.options.adjustmentPercentage))
+						await client.setSinkInputVolume(index, newVolume)
+						return newVolume
+					}),
 			)
 		},
 	}

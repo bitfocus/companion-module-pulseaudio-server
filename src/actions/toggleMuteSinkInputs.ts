@@ -14,11 +14,15 @@ export function toggleMuteSinkInputs(
 	return {
 		name: 'Toggle Mute State for Sink Inputs',
 		options: [generateSinkInputDropdown(sinkInputs)],
+		hasResult: true,
 		async callback(event) {
-			await Promise.all(
+			return await Promise.all(
 				sinkInputs
 					.filter(({ index }) => event.options.sinkInputs.includes(index))
-					.map(async ({ index, muted }) => await client.setSinkInputMute(index, !muted)),
+					.map(async ({ index, muted }) => {
+						await client.setSinkInputMute(index, !muted)
+						return !muted
+					}),
 			)
 		},
 	}
