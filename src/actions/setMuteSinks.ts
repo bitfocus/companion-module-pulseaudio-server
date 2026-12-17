@@ -1,26 +1,23 @@
-import type { PulseAudio } from 'pulseaudio.js';
+import type { PulseAudio } from 'pulseaudio-js'
 
-import type { CompanionActionDefinition } from '@companion-module/base';
+import type { CompanionActionDefinition } from '@companion-module/base'
 
-import type { PulseAudioSink, SinkParams, MuteParams } from '../models';
-import { generateSinkDropdown, muteStateOption } from '../options';
-import { standardAction, applyToMatches } from './standardAction';
+import type { PulseAudioSink } from '../models/index.js'
+import { generateSinkDropdown, muteStateOption } from '../options/index.js'
 
-const setMuteSinks = (
-    client: PulseAudio,
-    sinks: PulseAudioSink[],
-): CompanionActionDefinition => standardAction<SinkParams & MuteParams>({
-    name: 'Set Mute State for Sinks',
-    options: [
-        muteStateOption,
-        generateSinkDropdown(sinks),
-    ],
-    onEvent: async ({ sinkIDs, muteState }) => applyToMatches(
-        sinks,
-        ({ name }) => name,
-        sinkIDs,
-        ({ name }) => client.setSourceMute(muteState, name),
-    ),
-});
+import { ACTION_ID_SET_MUTE_SINKS, Actions } from './index.js'
 
-export default setMuteSinks;
+export function setMuteSinks(
+	client: PulseAudio,
+	sinks: PulseAudioSink[],
+): CompanionActionDefinition<Actions[typeof ACTION_ID_SET_MUTE_SINKS]> {
+	return {
+		name: 'Set Mute State for Sinks',
+		options: [muteStateOption, generateSinkDropdown(sinks)],
+		async callback(event) {
+			await Promise.all(event.options.sinkIDs.map(async (id) => await client.setSinkMute(event.options.muteState, id)))
+		},
+	}
+}
+
+export default setMuteSinks

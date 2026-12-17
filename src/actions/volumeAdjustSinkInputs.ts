@@ -1,46 +1,33 @@
-import { percentToVolume, volumeToPercent, PulseAudio } from 'pulseaudio.js';
-import type { CompanionActionDefinition } from '@companion-module/base';
+import type { PulseAudio } from 'pulseaudio-js'
 
-import type { PulseAudioSinkInput, SinkInputParams, VolumeAdjustParams } from '../models';
-import { adjustmentPercentageOption, generateSinkInputDropdown } from '../options';
-import { applyToMatches, standardAction } from './standardAction';
+import type { CompanionActionDefinition } from '@companion-module/base'
 
-// Pulse Audio True Maximum (+11 dB)
-const MAX_VOLUME = 153;
-const MIN_VOLUME = 0;
+import type { PulseAudioSinkInput } from '../models/index.js'
+import { adjustmentPercentageOption, generateSinkInputDropdown } from '../options/index.js'
+import { adjustedVolume } from '../volume.js'
 
-const adjustedVolume = (adjustmentPercentagePoints: number) => (startingVolume: number) => {
-    const currentPercentage = volumeToPercent(startingVolume);
-    const percentageRatio = adjustmentPercentagePoints;
-    const adjustedPercentage = Math.max(
-        MIN_VOLUME,
-        Math.min(
-            MAX_VOLUME,
-            currentPercentage + percentageRatio
-        ),
-    );
-    const adjustedVolume = percentToVolume(adjustedPercentage);
-    return adjustedVolume;
-};
+import { ACTION_ID_VOLUME_ADJUST_SINK_INPUTS, Actions } from './index.js'
 
-const volumeAdjustSinkInputs = (
-    client: PulseAudio,
-    sinkInputs: PulseAudioSinkInput[],
-): CompanionActionDefinition => standardAction<SinkInputParams & VolumeAdjustParams>({
-    name: 'Adjust Volume for Sink Inputs',
-    options: [
-        adjustmentPercentageOption,
-        generateSinkInputDropdown(sinkInputs),
-    ],
-    onEvent: async ({ adjustmentPercentage, sinkInputApplicationNames }) => applyToMatches(
-        sinkInputs,
-        ({ properties: { application } }) => application.name,
-        sinkInputApplicationNames,
-        ({ volume, index }: PulseAudioSinkInput) => {
-            const newVolume = volume.map(adjustedVolume(adjustmentPercentage));
-            return client.setSinkInputVolume(index, newVolume);
-        },
-    ),
-});
+export function volumeAdjustSinkInputs(
+	client: PulseAudio,
+	sinkInputs: PulseAudioSinkInput[],
+): CompanionActionDefinition<Actions[typeof ACTION_ID_VOLUME_ADJUST_SINK_INPUTS]> {
+	return {
+		name: 'Adjust Volume for Sink Inputs',
+		options: [adjustmentPercentageOption, generateSinkInputDropdown(sinkInputs)],
+		hasResult: true,
+		async callback(event) {
+			return await Promise.all(
+				sinkInputs
+					.filter(({ index }) => event.options.sinkInputs.includes(index))
+					.map(async ({ volume, index }) => {
+						const newVolume = volume.map(adjustedVolume(event.options.adjustmentPercentage))
+						await client.setSinkInputVolume(index, newVolume)
+						return newVolume
+					}),
+			)
+		},
+	}
+}
 
-export default volumeAdjustSinkInputs;
+export default volumeAdjustSinkInputs

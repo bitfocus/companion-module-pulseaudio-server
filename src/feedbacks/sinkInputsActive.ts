@@ -1,27 +1,22 @@
-import type { CompanionFeedbackDefinition } from '@companion-module/base';
+import type { CompanionFeedbackDefinition } from '@companion-module/base'
 
-import standardFeedback from './standardFeedback';
-import type { PulseAudioSinkInput, SinkInputParams, ActiveStateParams } from '../models';
-import { generateSinkInputDropdown, activeStateOption } from '../options';
+import { generateSinkInputDropdown, activeStateOption } from '../options/index.js'
+import type { PulseAudioSinkInput } from '../models/index.js'
+import type { Feedbacks } from './index.js'
 
-const sinkInputsActive = (
-    sinkInputs: PulseAudioSinkInput[],
-): CompanionFeedbackDefinition => standardFeedback<SinkInputParams & ActiveStateParams>({
-    name: 'Sink Inputs Active',
-    defaultStyle: {
-    },
-    options: [
-        generateSinkInputDropdown(sinkInputs),
-        activeStateOption,
-    ],
-    onEvent: ({ sinkInputApplicationNames, activeState }) => {
-        const matches = sinkInputs.filter(({
-            properties: { application },
-        }) => sinkInputApplicationNames
-            .includes(application.name))
-            .length;
-        return activeState ? matches > 0 : matches <= 0;
-    }
-});
+export function sinkInputsActive(
+	sinkInputs: PulseAudioSinkInput[],
+): CompanionFeedbackDefinition<Feedbacks['sinkInputsActive']> {
+	return {
+		name: 'Sink Inputs Active',
+		type: 'boolean',
+		defaultStyle: {},
+		options: [generateSinkInputDropdown(sinkInputs), activeStateOption],
+		callback(event) {
+			const matches = sinkInputs.filter(({ index }) => event.options.sinkInputs.includes(index)).length
+			return event.options.activeState ? matches > 0 : matches <= 0
+		},
+	}
+}
 
-export default sinkInputsActive;
+export default sinkInputsActive

@@ -1,27 +1,23 @@
-import {
-    combineRgb,
-    CompanionFeedbackDefinition,
-} from '@companion-module/base';
+import { combineRgb } from '@companion-module/base'
+import type { CompanionFeedbackDefinition } from '@companion-module/base'
 
-import { generateSourceDropdown } from '../options';
-import type { PulseAudioSource, SourceParams } from '../models';
-import standardFeedback from './standardFeedback';
+import { generateSourceDropdown } from '../options/index.js'
+import type { PulseAudioSource } from '../models/index.js'
+import type { Feedbacks } from './index.js'
 
-const sourcesMuted = (
-    sources: PulseAudioSource[],
-): CompanionFeedbackDefinition => standardFeedback<SourceParams>({
-    name: 'Sources Muted',
-    defaultStyle: {
-        bgcolor: combineRgb(255, 0, 0),
-        color: combineRgb(255, 255, 255),
-        text: 'Input Muted',
-    },
-    options: [
-        generateSourceDropdown(sources),
-    ],
-    onEvent: ({ sourceIDs }) => sources
-        .filter(({ name }) => sourceIDs.includes(name))
-        .every(({ mute }) => mute),
-});
+export function sourcesMuted(sources: PulseAudioSource[]): CompanionFeedbackDefinition<Feedbacks['sourcesMuted']> {
+	return {
+		name: 'Sources Muted',
+		type: 'boolean',
+		defaultStyle: {
+			bgcolor: combineRgb(255, 0, 0),
+			color: combineRgb(255, 255, 255),
+			text: 'Input Muted',
+		},
+		options: [generateSourceDropdown(sources)],
+		callback: ({ options }) =>
+			sources.filter(({ index }) => options.sourceIDs.includes(index)).every(({ mute }) => mute),
+	}
+}
 
-export default sourcesMuted;
+export default sourcesMuted

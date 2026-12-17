@@ -1,9 +1,6 @@
-import type PulseAudioSinkInput from './PulseAudioSinkInput';
+import type PulseAudioSinkInput from './PulseAudioSinkInput.js'
 
-export {
-    PulseAudioSinkInput,
-};
+export { PulseAudioSinkInput }
 
-export * from './actions';
-export * from './ModuleConfig';
-export * from './PulseAudioSource';
+export * from './ModuleConfig.js'
+export * from './PulseAudioSource.js'
